@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Patshala | Python Test I</title>
+<style>
+:root{--ink:#1c418c;--muted:#64748b;--blue:#315fba;--blue2:#477bda;--pale:#eef4ff;--line:#dbe5f4;--green:#14804a;--red:#bf3c4a;--gold:#f3b84a}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 54px}
+.hero{background:linear-gradient(130deg,#183b78,#315fba 62%,#6a85d9);color:white;border-radius:24px;padding:28px 30px;box-shadow:0 14px 35px rgba(33,70,140,.18)}
+.brand{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.85;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.12;margin:9px 0 7px}
+.sub{margin:0;color:#e5edff}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:650}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 7px 20px rgba(31,57,105,.045)}
+.panel h2{font-size:19px;margin:0 0 10px}
+.instructions{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+label.field{display:block;font-weight:700;font-size:14px}
+input[type=text],select,textarea{width:100%;border:1px solid #cdd8e9;border-radius:11px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;margin-top:7px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(71,123,218,.13)}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;transition:transform .12s,opacity .12s}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#eaf0fc;color:#264b92}
+.startrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.tiny{font-size:12px;color:var(--muted)}
+#testArea{display:none}
+.sticky{position:sticky;top:0;z-index:5;margin:0 -2px 15px;padding:10px 12px;background:rgba(243,246,252,.94);backdrop-filter:blur(10px);border:1px solid #dce5f3;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.timer{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#234e9c}
+.timer.warn{color:var(--red)}
+.progress{font-size:13px;color:var(--muted);font-weight:700}
+.sectiontag{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#4168ad;font-weight:900;margin-bottom:6px}
+.question{padding:18px 0;border-bottom:1px solid #edf1f7}
+.question:last-child{border-bottom:0}
+.qtitle{font-weight:800;margin:0 0 12px}
+.options{display:grid;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid #e0e8f4;border-radius:11px;padding:10px 12px;cursor:pointer;font-size:15px}
+.option:hover{background:#f7f9fe;border-color:#b8c9e7}
+.option input{margin-top:4px;accent-color:var(--blue);flex:0 0 auto}
+code,.inlinecode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f0f4fb;padding:2px 5px;border-radius:5px}
+.programbox{margin-top:18px;padding:18px;border:1px solid #d5e0f2;border-radius:14px;background:#f8faff}
+.programbox h3{margin:0 0 8px;font-size:18px}
+.programbox p{margin:7px 0;color:#495a74}
+.requirements{margin:8px 0 0;padding-left:20px;color:#495a74}
+textarea{min-height:230px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55;background:#101c31;color:#edf4ff;border:1px solid #273a5a}
+textarea::placeholder{color:#95a6c2}
+.submitbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.result{display:none}
+.scoreline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0}
+.scorecircle{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:#edf4ff;border:7px solid #c9d9fa;color:#214b99;font-size:27px;font-weight:950}
+.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{background:#f4f7fc;border-radius:12px;padding:13px}
+.metric b{display:block;font-size:22px}
+.metric span{font-size:12px;color:var(--muted)}
+.note{background:#fff8e7;border:1px solid #f1dcab;padding:12px 14px;border-radius:12px;color:#71531a;font-size:13px;margin-top:15px}
+.success{color:var(--green)}.needswork{color:var(--red)}
+.codepreview{white-space:pre-wrap;overflow-wrap:anywhere;background:#101c31;color:#eef4ff;border-radius:12px;padding:14px;font:12px/1.5 ui-monospace,monospace;max-height:260px;overflow:auto;margin-top:10px}
+.footer{text-align:center;color:#8995a8;font-size:12px;margin-top:22px}
+@media(max-width:620px){.wrap{padding:14px 10px 36px}.hero{padding:23px 20px;border-radius:18px}.panel{padding:17px}.grid{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr 1fr}.sticky{align-items:flex-start}.timer{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">AI Patshala · Python Programming</div>
+    <h1>Assessment 1</h1>
+    <p class="sub">Python Foundations · Operators &amp; Decisions</p>
+    <div class="badges"><span class="badge">⏱ 40 minutes</span><span class="badge">20 MCQs + 1 coding task</span><span class="badge">25 marks</span></div>
+  </header>
+
+  <section class="panel" id="intro">
+    <h2>Before you begin</h2>
+    <p class="instructions">Read every question carefully. Choose one answer for each MCQ. For the programming question, type your Python code in the code box. Your score will appear after you submit.</p>
+    <div class="grid">
+      <label class="field">Student name *<input id="studentName" type="text" maxlength="70" placeholder="Enter your full name" required></label>
+      <label class="field">Class / Grade *<select id="studentClass" required><option value="">Choose your class</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option></select></label>
+    </div>
+    <div class="startrow"><button class="primary" id="startBtn">Start test</button><span class="tiny">The 40-minute timer starts when you press Start test.</span></div>
+  </section>
+
+  <main id="testArea">
+    <div class="sticky"><div><div class="progress" id="progressText">20 MCQs · 5-mark programming question</div><div class="tiny">Time remaining</div></div><div class="timer" id="timer">40:00</div></div>
+    <form id="quizForm">
+      <section class="panel">
+        <div class="sectiontag">Section A · Multiple choice · 20 marks</div>
+        <h2>Choose the correct answer</h2>
+        <div id="mcqContainer"></div>
+      </section>
+      <section class="panel">
+        <div class="sectiontag">Section B · Programming · 5 marks</div>
+        <div class="programbox">
+          <h3>Question 21 · Write a Grade Checker Program</h3>
+          <p>Write a Python program that asks the user to enter their marks and converts the input into an integer.</p>
+          <p>Your program must display:</p>
+          <ul class="requirements">
+            <li><b>Grade A</b> if marks are 90 or above.</li>
+            <li><b>Grade B</b> if marks are 75 or above (but below 90).</li>
+            <li><b>Grade C</b> if marks are 50 or above (but below 75).</li>
+            <li><b>Keep practising!</b> for all other marks.</li>
+          </ul>
+          <p><b>Use:</b> <code>input()</code>, <code>int()</code>, <code>if</code>, <code>elif</code>, <code>else</code> and <code>print()</code>. Pay attention to indentation.</p>
+          <label class="field" for="codeAnswer">Type your Python code below *</label>
+          <textarea id="codeAnswer" spellcheck="false" placeholder='marks = int(input("Enter your marks: "))\nif marks >= 90:\n    print("Grade A")\nelif marks >= 75:\n    print("Grade B")\n...'></textarea>
+          <div class="tiny">Write the complete program. Do not copy the example placeholder; write your own solution.</div>
+        </div>
+      </section>
+      <div class="submitbar"><span class="tiny">Check that you have answered all questions before submitting.</span><button class="primary" type="submit" id="submitBtn">Submit test</button></div>
+    </form>
+  </main>
+
+  <section class="panel result" id="resultPanel" aria-live="polite">
+    <div class="sectiontag">Assessment submitted</div>
+    <h2 id="resultHeading">Your result</h2>
+    <div class="scoreline"><div class="scorecircle" id="scoreCircle">0/25</div><div><h3 id="studentResultName" style="margin:0 0 4px"></h3><p id="resultMessage" class="instructions" style="margin:0"></p></div></div>
+    <div class="resultgrid">
+      <div class="metric"><b id="mcqScore">0/20</b><span>MCQ marks</span></div>
+      <div class="metric"><b id="codeScore">0/5</b><span>Programming marks</span></div>
+      <div class="metric"><b id="percentage">0%</b><span>Overall</span></div>
+    </div>
+    <div class="note"><b>About the programming score:</b> this page checks for the required Python elements and code structure. It does not run the Python program. Your trainer may review the code for final verification.</div>
+    <h3 style="margin:18px 0 6px">Your MCQ answers and correct answers</h3>
+    <div id="answerReview"></div>
+    <h3 style="margin:18px 0 6px">Your submitted code</h3>
+    <pre class="codepreview" id="submittedCode"></pre>
+    <div class="startrow"><button class="primary" id="copyBtn" type="button">Copy result to send to trainer</button><span class="tiny" id="copyStatus">Paste the copied result into your online class chat.</span></div>
+  </section>
+  <div class="footer">AI Patshala · Python Programming · Assessment 1</div>
+</div>
+<script>
+const questions = [
+ {q:"What is an algorithm?",o:["A random collection of instructions","A step-by-step plan to solve a task","A type of computer","A Python error"],a:1},
+ {q:"Which shape in a flowchart represents a decision?",o:["Oval","Rectangle","Diamond","Arrow"],a:2},
+ {q:'What will print("2 + 3") display?',o:["5","23","2 + 3","An error"],a:2},
+ {q:"Which symbol starts a Python comment?",o:["//","#","%","&"],a:1},
+ {q:"What is the data type of the value 1.45?",o:["str","int","float","Boolean"],a:2},
+ {q:"What type of value does input() return by default?",o:["Text (string)","Integer","Float","Boolean"],a:0},
+ {q:"Which function converts text into a whole number?",o:["str()","float()","input()","int()"],a:3},
+ {q:"What is the result of 17 // 5?",o:["3.4","3","2","4"],a:1},
+ {q:"What does 17 % 5 give?",o:["3","5","2","12"],a:2},
+ {q:"Which operator checks whether two values are equal?",o:["=","==","!=","=>"],a:1},
+ {q:"In an if–elif–else structure, what happens after Python finds the first True condition?",o:["Every remaining branch also runs","The remaining elif branches are skipped","The program restarts","The else branch always runs"],a:1},
+ {q:"When is a condition using or True?",o:["Only when both parts are False","Only when both parts are True","When at least one part is True","Only when the values are equal"],a:2},
+ {q:"What does score += 1 mean?",o:["Set score to 1","Add 1 to the current score","Compare score with 1","Subtract 1 from score"],a:1},
+ {q:"Which of these is a valid Python variable name?",o:["student name","2student","student_name","class"],a:2},
+ {q:"What is the result of 5 + 5 when both values are entered as text strings?",o:["10","55","5 + 5","An error every time"],a:1},
+ {q:"Which function converts text such as '25.5' into a decimal number?",o:["int()","str()","float()","input()"],a:2},
+ {q:"What is the result of 8 + 2 * 3?",o:["30","14","24","13"],a:1},
+ {q:"Which comparison operator means 'not equal to'?",o:["==","=","!=",">="],a:2},
+ {q:"A condition uses: age >= 10 and age <= 14. When is it True?",o:["When age is below 10","When age is between 10 and 14, including both","When age is above 14","Whenever either comparison is True"],a:1},
+ {q:"What will this code display if temperature = 25?\nif temperature >= 30:\n    print(\"Hot\")\nelse:\n    print(\"Cool\")",o:["Hot","Cool","Hot and Cool","Nothing"],a:1}
+];
+const container=document.getElementById('mcqContainer');
+questions.forEach((q,i)=>{
+ const box=document.createElement('div');box.className='question';
+ const title=document.createElement('p');title.className='qtitle';title.textContent=`${i+1}. ${q.q}`;box.appendChild(title);
+ const opts=document.createElement('div');opts.className='options';
+ q.o.forEach((opt,j)=>{const lab=document.createElement('label');lab.className='option';const radio=document.createElement('input');radio.type='radio';radio.name=`q${i}`;radio.value=String(j);radio.required=true;const span=document.createElement('span');span.textContent=String.fromCharCode(65+j)+'. '+opt;lab.append(radio,span);opts.appendChild(lab)});
+ box.appendChild(opts);container.appendChild(box);
+});
+let deadline=0,timerHandle=null,submitted=false,finalResult='';
+const timerEl=document.getElementById('timer');
+function updateTimer(){const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const m=String(Math.floor(left/60)).padStart(2,'0');const s=String(left%60).padStart(2,'0');timerEl.textContent=`${m}:${s}`;if(left<=300)timerEl.classList.add('warn');if(left===0&&!submitted){submitTest(true)}}
+document.getElementById('startBtn').addEventListener('click',()=>{
+ const name=document.getElementById('studentName').value.trim();const grade=document.getElementById('studentClass').value;
+ if(!name||!grade){alert('Please enter your name and select your class before starting.');return}
+ document.getElementById('intro').style.display='none';document.getElementById('testArea').style.display='block';
+ deadline=Date.now()+40*60*1000;updateTimer();timerHandle=setInterval(updateTimer,1000);window.scrollTo({top:0,behavior:'smooth'});
+});
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function gradeCode(code){
+ const normalized=code.toLowerCase().replace(/\r/g,'');
+ const lines=normalized.split('\n');let marks=0;const checks=[];
+ const hasInput=/\binput\s*\(/.test(normalized) && /\bint\s*\(/.test(normalized);
+ if(hasInput)marks++;checks.push([hasInput,'Uses input() and converts the entered marks with int()']);
+ const hasIf=/^\s*if\b[^\n]*>=\s*90\s*:/m.test(normalized) && /grade a/.test(normalized);
+ if(hasIf)marks++;checks.push([hasIf,'Checks 90 or above and displays Grade A']);
+ const hasElif75=/^\s*elif\b[^\n]*>=\s*75\s*:/m.test(normalized) && /grade b/.test(normalized);
+ if(hasElif75)marks++;checks.push([hasElif75,'Checks 75 or above and displays Grade B']);
+ const hasElif50=/^\s*elif\b[^\n]*>=\s*50\s*:/m.test(normalized) && /grade c/.test(normalized);
+ if(hasElif50)marks++;checks.push([hasElif50,'Checks 50 or above and displays Grade C']);
+ const hasElse=/^\s*else\s*:/m.test(normalized) && /keep practising/.test(normalized);
+ const branchLines=lines.map((line,index)=>({line,index})).filter(x=>/^\s*(?:if|elif|else)\b.*:\s*$/.test(x.line));
+ const indentationOK=branchLines.length>=4 && branchLines.every(x=>{let next=x.index+1;while(next<lines.length && !lines[next].trim())next++;return next<lines.length && /^ {4,}\S/.test(lines[next]);});
+ const finalBranch=hasElse && indentationOK;
+ if(finalBranch)marks++;checks.push([finalBranch,'Uses else for other marks, displays Keep practising!, and indents branch bodies']);
+ return {score:marks,checks};
+}
+function submitTest(auto=false){
+ if(submitted)return;
+ const name=document.getElementById('studentName').value.trim();const grade=document.getElementById('studentClass').value;const code=document.getElementById('codeAnswer').value.trim();
+ if(!auto){
+   const unanswered=questions.filter((q,i)=>!document.querySelector(`input[name="q${i}"]:checked`)).length;
+   if(unanswered){alert(`You still have ${unanswered} unanswered MCQ(s). Please answer them before submitting.`);return}
+   if(!code){alert('Please enter your Python program before submitting.');return}
+   if(!confirm('Submit your test now? You cannot change your answers after submission.'))return;
+ }
+ submitted=true;if(timerHandle)clearInterval(timerHandle);
+ let mcq=0;const selected=[];const review=[];
+ questions.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);const val=chosen?Number(chosen.value):-1;if(val===q.a)mcq++;const chosenText=val<0?'Not answered':`${String.fromCharCode(65+val)}. ${q.o[val]}`;const correctText=`${String.fromCharCode(65+q.a)}. ${q.o[q.a]}`;selected.push(`${i+1}: ${chosenText} | Correct: ${correctText}`);review.push(`<div class="question"><p class="qtitle">${i+1}. ${q.q.replace(/\n/g,'<br>')}</p><p class="${val===q.a?'success':'needswork'}"><b>Your answer:</b> ${escapeHTML(chosenText)}</p><p class="success"><b>Correct answer:</b> ${escapeHTML(correctText)}</p></div>`)});
+ document.getElementById('answerReview').innerHTML=review.join('');
+ const coding=gradeCode(code);const total=mcq+coding.score;const pct=Math.round(total/25*100);
+ document.getElementById('scoreCircle').textContent=`${total}/25`;
+ document.getElementById('mcqScore').textContent=`${mcq}/20`;
+ document.getElementById('codeScore').textContent=`${coding.score}/5`;
+ document.getElementById('percentage').textContent=`${pct}%`;
+ document.getElementById('studentResultName').textContent=`${name} · ${grade}`;
+ document.getElementById('resultMessage').textContent=auto?'Time is up. Your answers have been submitted.':'Your test has been submitted. Well done for completing it!';
+ document.getElementById('submittedCode').textContent=code||'(No code submitted)';
+ const rubric=coding.checks.map(x=>`${x[0]?'[✓]':'[ ]'} ${x[1]}`).join('\n');
+ finalResult=`AI PATSHALA — PYTHON UNITS 1 & 2 TEST\nStudent: ${name}\nClass: ${grade}\nScore: ${total}/25 (${pct}%)\nMCQs: ${mcq}/20\nProgramming auto-check: ${coding.score}/5\n\nMCQ responses:\n${selected.join('\n')}\n\nProgramming checklist:\n${rubric}\n\nPROGRAMMING ANSWER:\n${code||'(No code submitted)'}`;
+ document.getElementById('testArea').style.display='none';document.getElementById('resultPanel').style.display='block';document.getElementById('resultHeading').textContent='Your score is ready!';
+ document.getElementById('submitBtn').disabled=true;window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();submitTest(false)});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(finalResult);document.getElementById('copyStatus').textContent='Copied! Paste it into your online class chat.'}
+ catch(e){const ta=document.createElement('textarea');ta.value=finalResult;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();document.getElementById('copyStatus').textContent='Copied! Paste it into your online class chat.'}
+});
+</script>
+</body>
+</html>
